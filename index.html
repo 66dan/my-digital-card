@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿板阿栗 | 奇思妙想空间</title>
+    <style>
+        :root {
+            --bg-dark: #050202;
+            --primary-crimson: #bc1e2c;
+            --neon-glow: #ff2a6d;
+            --text-main: #ffffff;
+            --text-sub: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(188, 30, 44, 0.2) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(255, 42, 109, 0.15) 0px, transparent 50%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-main);
+            perspective: 1000px; /* 为3D效果设置透视 */
+        }
+
+        /* 3D 转换容器 */
+        .tilt-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s ease;
+            will-change: transform;
+        }
+
+        /* 霓虹光晕边框 */
+        .card-glowing-border {
+            position: relative;
+            padding: 4px;
+            border-radius: 24px;
+            background: linear-gradient(45deg, var(--primary-crimson), var(--neon-glow), #450a0a, var(--primary-crimson));
+            background-size: 400% 400%;
+            animation: neon-gradient 5s linear infinite;
+            box-shadow: 0 0 20px rgba(188, 30, 44, 0.5);
+        }
+
+        @keyframes neon-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 磨砂玻璃卡片核心 */
+        .card {
+            background: rgba(15, 5, 5, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 50px 30px 40px;
+            border-radius: 20px;
+            width: 360px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden; /* 用于光影效果 */
+        }
+
+        /* 卡片内扫过的光影效果 */
+        .card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                135deg,
+                transparent 45%,
+                rgba(255, 255, 255, 0.05) 48%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0.05) 52%,
+                transparent 55%
+            );
+            transform: rotate(0deg);
+            transition: transform 0.1s ease; /* 随鼠标移动 */
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* 名字 (霓虹渐变) */
+        .name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            background: linear-gradient(to right, #fff, #ffb3b3, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-shine 3s linear infinite;
+        }
+
+        @keyframes text-shine {
+            to { background-position: 200% center; }
+        }
+
+        /* 身份 (打字机效果) */
+        .identity-container {
+            height: 20px; /* 固定高度防止抖动 */
+            margin-bottom: 25px;
+        }
+
+        .identity {
+            font-size: 14px;
+            color: var(--text-sub);
+            letter-spacing: 1px;
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--primary-crimson);
+            animation: typing 4s steps(20) infinite, blink 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            0%, 90%, 100% { width: 0; }
+            30%, 60% { width: 100%; }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-crimson); }
+        }
+
+        /* 名言 - 霸道总裁风格 */
+        .quote-box {
+            position: relative;
+            margin: 20px 0 30px;
+            padding: 15px;
+            background: rgba(188, 30, 44, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-crimson);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 16px;
+            color: #ffcccc;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .quote::before { content: "“"; font-size: 20px; color: var(--primary-crimson); margin-right: 5px; }
+        .quote::after { content: "”"; font-size: 20px; color: var(--primary-crimson); margin-left: 5px; }
+
+        /* 标签 (趣味碰撞) */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--text-sub);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: default;
+        }
+
+        .tag:hover {
+            background: var(--primary-crimson);
+            border-color: var(--neon-glow);
+            color: white;
+            transform: scale(1.1) translateY(-3px) rotate(2deg);
+            box-shadow: 0 5px 10px rgba(188, 30, 44, 0.3);
+        }
+
+        /* 社交图标 (磁性吸附) */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .social-icon {
+            cursor: pointer;
+            transition: transform 0.2s ease-out, opacity 0.3s ease;
+            opacity: 0.6;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            transition: fill 0.3s ease;
+        }
+
+        /* 悬停时的趣味变化 */
+        .social-icon:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icon:hover svg {
+            fill: var(--neon-glow);
+        }
+
+        /* Twitter特有效果：放大 */
+        .ico-twitter:hover {
+            transform: scale(1.2) !important; 
+        }
+        /* GitHub特有效果：旋转 */
+        .ico-github:hover {
+            transform: scale(1.2) rotate(360deg) !important;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 480px) {
+            .card {
+                width: 320px;
+                padding: 40px 20px 30px;
+            }
+            .name { font-size: 26px; }
+            .tilt-container { perspective: 800px; } /* 手机端减弱透视 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tilt-container" id="tiltCard">
+        <div class="card-glowing-border">
+            <div class="card">
+                <h1 class="name">阿板阿栗</h1>
+                
+                <div class="identity-container">
+                    <p class="identity">文科生 / 奇思妙想者 / 数字游民</p>
+                </div>
+                
+                <div class="quote-box">
+                    <p class="quote">总裁爱上我的霸道</p>
+                </div>
+
+                <div class="tags">
+                    <span class="tag">#想法巨人</span>
+                    <span class="tag">#小说患者</span>
+                    <span class="tag">#奶茶</span>
+                    <span class="tag">#五毛钱赌狗</span>
+                </div>
+
+                <div class="social-links">
+                    <div class="social-icon ico-twitter" title="并没有链接">
+                        <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </div>
+                    <div class="social-icon ico-github" title="依然没有链接">
+                        <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JS 负责处理 3D 视差倾斜效果
+        const container = document.getElementById('tiltCard');
+        const card = container.querySelector('.card');
+
+        // 手机端不启用 JS 倾斜，防止性能问题和操作不便
+        if (window.innerWidth > 480) {
+            container.addEventListener('mousemove', (e) => {
+                const { offsetWidth: width, offsetHeight: height } = container;
+                const { offsetX: x, offsetY: y } = e;
+
+                // 计算旋转角度 (范围约 -10度 到 10度)
+                const rotationX = ((y / height) - 0.5) * -20;
+                const rotationY = ((x / width) - 0.5) * 20;
+
+                // 应用旋转
+                container.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+
+                // 动态更新卡片内扫光的角度
+                const glowAngle = Math.atan2(y - height/2, x - width/2) * (180/Math.PI);
+                card.style.setProperty('--glow-rotate', `${glowAngle}deg`);
+                // 通过修改CSS伪元素的transform来实现扫光跟随
+                // 这里用一个简单的近似处理，直接让卡片内的after伪元素旋转
+                card.style.afterTransform = `rotate(${glowAngle}deg)`;
+            });
+
+            // 鼠标离开时复位
+            container.addEventListener('mouseleave', () => {
+                container.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
+    </script>
+</body>
+</html>
